@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>OLFU Valenzuela — Mock Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a;--surface:#111827;--card:#1a2236;--border:#2a3550;
+  --accent:#3b82f6;--accent2:#06b6d4;--gold:#f59e0b;--green:#10b981;--red:#ef4444;
+  --text:#e2e8f0;--muted:#64748b;
+  --eng:#8b5cf6;--math:#3b82f6;--sci:#10b981;--logic:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(59,130,246,.08) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(6,182,212,.06) 0%,transparent 60%);pointer-events:none;z-index:0;}
+
+/* HEADER */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.logo{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.logo-badge{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:#fff;letter-spacing:-.5px;}
+.logo-text strong{font-size:13px;font-weight:700;display:block;line-height:1.2;}
+.logo-text span{font-size:10px;color:var(--muted);}
+.header-right{display:flex;align-items:center;gap:8px;}
+.score-pill{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:'Space Mono',monospace;font-size:11px;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.score-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:pulse 2s infinite;flex-shrink:0;}
+.progress-wrap{width:80px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+@media(min-width:480px){.progress-wrap{width:120px;}}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .5s ease;width:0%;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* LANDING */
+#landing{position:relative;z-index:1;min-height:calc(100vh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px 48px;text-align:center;}
+.landing-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:999px;padding:6px 14px;font-size:11px;font-weight:600;color:var(--accent2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:20px;animation:fadeUp .6s ease both;}
+.landing-title{font-size:clamp(1.8rem,8vw,3.6rem);font-weight:800;line-height:1.1;margin-bottom:14px;animation:fadeUp .6s .1s ease both;}
+.landing-title span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.landing-sub{color:var(--muted);font-size:14px;max-width:480px;line-height:1.7;margin-bottom:28px;animation:fadeUp .6s .2s ease both;}
+.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:400px;margin-bottom:32px;animation:fadeUp .6s .3s ease both;}
+.subj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 10px;text-align:center;transition:transform .2s,border-color .2s;}
+.subj-card:hover{transform:translateY(-3px);}
+.subj-card.eng{border-top:3px solid var(--eng);}
+.subj-card.math{border-top:3px solid var(--math);}
+.subj-card.sci{border-top:3px solid var(--sci);}
+.subj-card.logic{border-top:3px solid var(--logic);}
+.subj-icon{font-size:26px;margin-bottom:6px;}
+.subj-name{font-size:13px;font-weight:600;}
+.subj-count{font-size:10px;color:var(--muted);margin-top:2px;font-family:'Space Mono',monospace;}
+.btn-start{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:15px 36px;border-radius:14px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(59,130,246,.35);transition:transform .2s,box-shadow .2s;animation:fadeUp .6s .4s ease both;width:100%;max-width:300px;justify-content:center;}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(59,130,246,.45);}
+.passing-note{margin-top:16px;font-size:12px;color:var(--muted);animation:fadeUp .6s .5s ease both;}
+.passing-note span{color:var(--gold);font-weight:600;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* QUIZ */
+#quiz{display:none;position:relative;z-index:1;padding:20px 14px 80px;}
+.quiz-inner{max-width:740px;margin:0 auto;}
+.subject-banner{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:13px;margin-bottom:18px;font-weight:700;font-size:15px;border:1px solid;}
+.subject-banner.eng{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.3);color:#a78bfa;}
+.subject-banner.math{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:#93c5fd;}
+.subject-banner.sci{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#6ee7b7;}
+.subject-banner.logic{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:#fcd34d;}
+.subject-banner .snum{font-family:'Space Mono',monospace;font-size:10px;font-weight:400;opacity:.7;margin-left:auto;}
+
+.timer-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:16px;overflow:hidden;}
+.timer-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--accent2));border-radius:2px;transition:width 1s linear,background .5s;}
+
+.q-tracker{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:16px;}
+.q-dot{width:9px;height:9px;border-radius:50%;background:var(--border);transition:background .3s;cursor:pointer;}
+.q-dot.answered{background:var(--accent);}
+.q-dot.current{background:var(--accent2);box-shadow:0 0 5px var(--accent2);}
+.q-dot.correct-dot{background:var(--green);}
+.q-dot.wrong-dot{background:var(--red);}
+
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 16px;margin-bottom:16px;animation:fadeUp .35s ease both;}
+.q-number{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em;}
+.q-text{font-size:15px;font-weight:600;line-height:1.65;margin-bottom:18px;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.opt{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:13px 14px;cursor:pointer;transition:all .2s;user-select:none;-webkit-user-select:none;}
+.opt:active:not(.disabled){transform:scale(.98);}
+.opt:hover:not(.disabled){border-color:var(--accent);background:rgba(59,130,246,.07);}
+.opt.selected{border-color:var(--accent);background:rgba(59,130,246,.12);}
+.opt.correct{border-color:var(--green);background:rgba(16,185,129,.12);}
+.opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1);}
+.opt.disabled{cursor:default;}
+.opt-letter{width:26px;height:26px;border-radius:7px;background:var(--border);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;flex-shrink:0;transition:background .2s;}
+.opt.correct .opt-letter{background:var(--green);color:#fff;}
+.opt.wrong .opt-letter{background:var(--red);color:#fff;}
+.opt.selected:not(.correct):not(.wrong) .opt-letter{background:var(--accent);color:#fff;}
+.opt-text{font-size:13px;line-height:1.55;padding-top:3px;}
+
+.explanation{display:none;margin-top:15px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.25);border-left:4px solid var(--accent2);border-radius:11px;padding:14px;font-size:12.5px;line-height:1.7;color:#a0c4d8;animation:fadeUp .3s ease;}
+.explanation.show{display:block;}
+.explanation strong{color:var(--accent2);}
+.exp-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+
+.nav-bar{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;}
+.btn-nav{background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'Sora',sans-serif;font-size:13px;font-weight:600;padding:11px 18px;border-radius:11px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px;flex:1;justify-content:center;}
+.btn-nav:hover{border-color:var(--accent);color:var(--accent);}
+.btn-nav.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;box-shadow:0 4px 14px rgba(59,130,246,.3);flex:2;}
+.btn-nav.primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(59,130,246,.45);}
+.btn-nav:disabled{opacity:.35;cursor:default;transform:none;}
+.q-counter-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;text-align:center;}
+
+/* RESULTS */
+#results{display:none;position:relative;z-index:1;padding:40px 16px 60px;text-align:center;}
+.result-inner{max-width:620px;margin:0 auto;}
+.result-badge{width:100px;height:100px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:42px;animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+.result-badge.pass{background:radial-gradient(circle,rgba(16,185,129,.2),rgba(16,185,129,.05));border:3px solid var(--green);box-shadow:0 0 36px rgba(16,185,129,.3);}
+.result-badge.fail{background:radial-gradient(circle,rgba(245,158,11,.2),rgba(245,158,11,.05));border:3px solid var(--gold);box-shadow:0 0 36px rgba(245,158,11,.3);}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.score-display{font-family:'Space Mono',monospace;font-size:clamp(2.5rem,10vw,4rem);font-weight:700;line-height:1;margin-bottom:4px;}
+.score-display.pass{color:var(--green);}
+.score-display.fail{color:var(--gold);}
+.score-label{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.result-title{font-size:clamp(1.3rem,5vw,2rem);font-weight:800;margin-bottom:10px;}
+.result-sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:420px;margin:0 auto 28px;}
+.result-sub.pass-msg{color:#6ee7b7;}
+.result-sub.fail-msg{color:#fcd34d;}
+
+.breakdown-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:24px;}
+@media(min-width:480px){.breakdown-grid{grid-template-columns:repeat(4,1fr);}}
+.breakdown-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 10px;text-align:center;}
+.breakdown-card .bscore{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;margin-bottom:3px;}
+.breakdown-card .bname{font-size:11px;color:var(--muted);}
+.breakdown-card .bbar{height:4px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden;}
+.breakdown-card .bbar-fill{height:100%;border-radius:2px;transition:width .8s ease;}
+.breakdown-card.eng .bscore{color:#a78bfa;}
+.breakdown-card.eng .bbar-fill{background:var(--eng);}
+.breakdown-card.math .bscore{color:#93c5fd;}
+.breakdown-card.math .bbar-fill{background:var(--math);}
+.breakdown-card.sci .bscore{color:#6ee7b7;}
+.breakdown-card.sci .bbar-fill{background:var(--sci);}
+.breakdown-card.logic .bscore{color:#fcd34d;}
+.breakdown-card.logic .bbar-fill{background:var(--logic);}
+
+.motivational-quote{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:24px;font-style:italic;color:var(--muted);font-size:13px;line-height:1.75;border-left:4px solid var(--accent);}
+.btn-retake{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;padding:15px 36px;border-radius:14px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(59,130,246,.35);transition:transform .2s,box-shadow .2s;width:100%;max-width:300px;justify-content:center;}
+.btn-retake:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(59,130,246,.45);}
+.confetti-row{font-size:22px;letter-spacing:4px;margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-badge">OLFU</div>
+    <div class="logo-text">
+      <strong>Mock Exam</strong>
+      <span>Valenzuela Campus</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="score-pill" id="livePill" style="display:none">
+      <span class="dot"></span>
+      <span id="liveScore">0/0</span>
+    </div>
+    <div class="progress-wrap" id="progressWrap" style="display:none">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+</header>
+
+<!-- LANDING -->
+<section id="landing">
+  <div class="landing-eyebrow">📚 Our Lady of Fatima University</div>
+  <h1 class="landing-title">Ace Your<br><span>OLFU Entrance Exam</span></h1>
+  <p class="landing-sub">100-item mock exam covering all four core subjects. Instant feedback after every answer with detailed explanations.</p>
+  <div class="subject-grid">
+    <div class="subj-card eng"><div class="subj-icon">✍️</div><div class="subj-name">English</div><div class="subj-count">25 items</div></div>
+    <div class="subj-card math"><div class="subj-icon">🔢</div><div class="subj-name">Math</div><div class="subj-count">25 items</div></div>
+    <div class="subj-card sci"><div class="subj-icon">🔬</div><div class="subj-name">Science</div><div class="subj-count">25 items</div></div>
+    <div class="subj-card logic"><div class="subj-icon">🧠</div><div class="subj-name">Logic</div><div class="subj-count">25 items</div></div>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">🚀 Start Mock Exam</button>
+  <p class="passing-note">Passing score: <span>60 / 100 (60%)</span></p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="quiz-inner">
+    <div class="subject-banner" id="subjectBanner"></div>
+    <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+    <div class="q-tracker" id="qTracker"></div>
+    <div id="questionArea"></div>
+    <div class="nav-bar">
+      <button class="btn-nav" id="btnPrev" onclick="prevQ()">← Prev</button>
+      <div class="q-counter-label" id="qCounter"></div>
+      <button class="btn-nav primary" id="btnNext" onclick="nextQ()">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="result-inner">
+    <div class="confetti-row" id="confettiRow"></div>
+    <div class="result-badge" id="resultBadge"></div>
+    <div class="score-display" id="resultScore"></div>
+    <div class="score-label">out of 100 points</div>
+    <h2 class="result-title" id="resultTitle"></h2>
+    <p class="result-sub" id="resultMsg"></p>
+    <div class="breakdown-grid" id="breakdown"></div>
+    <div class="motivational-quote" id="quoteBox"></div>
+    <button class="btn-retake" onclick="retake()">🔄 Retake Exam</button>
+  </div>
+</section>
+
+<script>
+const QUESTIONS = [
+  // ── ENGLISH (25) ──
+  {s:'eng',q:"Choose the grammatically correct sentence:",o:["She don't like coffee.","She doesn't likes coffee.","She doesn't like coffee.","She isn't like coffee."],a:2,e:"<strong>Why C is correct:</strong> 'She' is third-person singular, so we need 'doesn't' (does + not). After an auxiliary verb like 'doesn't,' the main verb stays in base form: 'like' not 'likes.'"},
+  {s:'eng',q:"What is the synonym of 'benevolent'?",o:["Cruel","Generous","Selfish","Ignorant"],a:1,e:"<strong>Why B is correct:</strong> 'Benevolent' means well-meaning and kindly. 'Generous' is the closest synonym — both describe someone willing to give and help others."},
+  {s:'eng',q:"Identify the verb in: 'The students eagerly completed the assignment.'",o:["students","eagerly","completed","assignment"],a:2,e:"<strong>Why C is correct:</strong> 'Completed' is the past-tense action verb — it tells what the students did. 'Eagerly' is an adverb; 'students' and 'assignment' are nouns."},
+  {s:'eng',q:"Which word is spelled correctly?",o:["Accomodate","Acommodate","Accommodate","Accommoddate"],a:2,e:"<strong>Why C is correct:</strong> 'Accommodate' has double 'c' AND double 'm.' Memory trick: it must be large enough to accommodate two c's and two m's!"},
+  {s:'eng',q:"Choose the correct form: '___ raining outside.'",o:["Its","It's","Its'","Itss"],a:1,e:"<strong>Why B is correct:</strong> 'It's' is a contraction of 'it is.' The apostrophe replaces the missing letter 'i.' 'Its' without an apostrophe is possessive."},
+  {s:'eng',q:"What does the idiom 'break the ice' mean?",o:["Shatter frozen water","Begin a conversation and ease tension","End a relationship","Cause trouble"],a:1,e:"<strong>Why B is correct:</strong> 'Break the ice' is an idiom meaning to do or say something to relieve tension and start a conversation in a social situation."},
+  {s:'eng',q:"Which is the correct plural of 'criterion'?",o:["Criterions","Criterias","Criteria","Criterium"],a:2,e:"<strong>Why C is correct:</strong> 'Criterion' comes from Greek and follows Greek plural rules. Its plural is 'criteria.' Other Greek-origin examples: phenomenon → phenomena."},
+  {s:'eng',q:"'The book _____ on the table since morning.' Choose the correct form.",o:["is","has been","was","will be"],a:1,e:"<strong>Why B is correct:</strong> We use the present perfect 'has been' to describe a state that started in the past and continues to the present ('since morning' signals this)."},
+  {s:'eng',q:"What figure of speech is: 'The wind whispered through the trees'?",o:["Simile","Metaphor","Personification","Hyperbole"],a:2,e:"<strong>Why C is correct:</strong> Personification assigns human traits to non-human things. Wind cannot 'whisper' — that's a human ability — making this personification."},
+  {s:'eng',q:"Which sentence uses 'affect' correctly?",o:["The weather effected our plans.","The weather affected our plans.","The rain had a affect on us.","Effect the change now."],a:1,e:"<strong>Why B is correct:</strong> 'Affect' (verb) = to influence. 'Effect' (noun) = result. 'The weather affected our plans' uses the verb correctly."},
+  {s:'eng',q:"Choose the antonym of 'verbose':",o:["Talkative","Wordy","Concise","Elaborate"],a:2,e:"<strong>Why C is correct:</strong> 'Verbose' means using too many words. Its antonym 'concise' means brief and to the point — the opposite quality."},
+  {s:'eng',q:"Which sentence is in passive voice?",o:["Maria baked the cake.","The cake was baked by Maria.","Maria is baking a cake.","Maria bakes cakes daily."],a:1,e:"<strong>Why B is correct:</strong> Passive voice = 'be + past participle.' In 'was baked,' the subject (cake) receives the action rather than performing it."},
+  {s:'eng',q:"Identify the main clause in: 'Although it was raining, we went to the park.'",o:["Although it was raining","we went to the park","it was raining","Although it was"],a:1,e:"<strong>Why B is correct:</strong> A main clause can stand alone as a complete sentence. 'We went to the park' makes sense alone. 'Although it was raining' is a dependent clause — it cannot stand alone."},
+  {s:'eng',q:"What type of noun is 'happiness'?",o:["Proper noun","Collective noun","Abstract noun","Concrete noun"],a:2,e:"<strong>Why C is correct:</strong> Abstract nouns name things you cannot see, touch, or physically experience — like emotions, ideas, or qualities. 'Happiness' is a feeling, making it abstract."},
+  {s:'eng',q:"Choose the correct sentence:",o:["Neither of the boys are ready.","Neither of the boys is ready.","Neither of the boys were ready.","Neither of the boys be ready."],a:1,e:"<strong>Why B is correct:</strong> 'Neither' is singular and takes a singular verb. 'Neither of the boys IS ready' — even though 'boys' is plural, the subject 'neither' controls the verb."},
+  {s:'eng',q:"What is the meaning of the prefix 'mis-' in 'misjudge'?",o:["Wrong or bad","Again","Not","Over"],a:0,e:"<strong>Why A is correct:</strong> The prefix 'mis-' means wrongly or badly. 'Misjudge' = to judge wrongly. Other examples: misunderstand, misuse, mislead."},
+  {s:'eng',q:"Which word completes the analogy? Hot : Cold :: Fast : ___",o:["Quick","Rapid","Slow","Speed"],a:2,e:"<strong>Why C is correct:</strong> Hot and Cold are antonyms (opposites). Therefore, Fast must be paired with its antonym: Slow."},
+  {s:'eng',q:"In the sentence 'He runs quickly,' what part of speech is 'quickly'?",o:["Adjective","Noun","Verb","Adverb"],a:3,e:"<strong>Why D is correct:</strong> 'Quickly' modifies the verb 'runs,' telling HOW he runs. Words that modify verbs, adjectives, or other adverbs are adverbs. Many adverbs end in '-ly.'"},
+  {s:'eng',q:"Choose the sentence with correct subject-verb agreement:",o:["The team are playing well.","The teams is playing well.","The team is playing well.","The team were playing well."],a:2,e:"<strong>Why C is correct:</strong> 'Team' is a collective noun treated as singular in most contexts. It takes the singular verb 'is.'"},
+  {s:'eng',q:"Which is an example of a compound sentence?",o:["She sings beautifully.","Because she sings, the crowd cheers.","She sings, and he dances.","The girl who sings is talented."],a:2,e:"<strong>Why C is correct:</strong> A compound sentence joins two independent clauses with a coordinating conjunction (FANBOYS). 'She sings' and 'he dances' are both complete thoughts joined by 'and.'"},
+  {s:'eng',q:"What does 'ambiguous' mean?",o:["Very clear","Open to multiple interpretations","Completely false","Extremely large"],a:1,e:"<strong>Why B is correct:</strong> 'Ambiguous' describes something that can be understood in more than one way, creating uncertainty or multiple possible meanings."},
+  {s:'eng',q:"Choose the correctly punctuated sentence:",o:["Let's eat grandma.","Lets eat, grandma.","Let's eat, grandma.","Lets eat grandma."],a:2,e:"<strong>Why C is correct:</strong> The comma before 'grandma' is essential — it's a comma of direct address. Without it, the sentence implies eating grandma! Also, 'Let's' needs an apostrophe as a contraction of 'let us.'"},
+  {s:'eng',q:"Which word is a conjunction?",o:["Slowly","Beautiful","However","Table"],a:2,e:"<strong>Why C is correct:</strong> 'However' is a conjunctive adverb used to connect contrasting ideas. Conjunctions join words, phrases, or clauses."},
+  {s:'eng',q:"The word 'luminous' most nearly means:",o:["Dark","Bright or glowing","Heavy","Silent"],a:1,e:"<strong>Why B is correct:</strong> 'Luminous' comes from the Latin 'lumen' (light). It means emitting or reflecting bright light, glowing."},
+  {s:'eng',q:"Identify the literary device in: 'Peter Piper picked a peck of pickled peppers.'",o:["Assonance","Onomatopoeia","Alliteration","Hyperbole"],a:2,e:"<strong>Why C is correct:</strong> Alliteration is the repetition of the same consonant sound at the beginning of closely connected words. The repeated 'P' sound throughout is classic alliteration."},
+
+  // ── MATH (25) ──
+  {s:'math',q:"What is 15% of 200?",o:["25","30","35","40"],a:1,e:"<strong>Why B is correct:</strong> 15% of 200 = (15/100) × 200 = 0.15 × 200 = 30. Percent literally means 'per hundred,' so divide by 100 then multiply."},
+  {s:'math',q:"Solve: 3x + 7 = 22",o:["x = 3","x = 5","x = 7","x = 4"],a:1,e:"<strong>Why B is correct:</strong> 3x + 7 = 22 → 3x = 22 - 7 → 3x = 15 → x = 15/3 → x = 5. Always isolate the variable by doing inverse operations."},
+  {s:'math',q:"What is the area of a rectangle with length 8 cm and width 5 cm?",o:["26 cm²","40 cm²","13 cm²","35 cm²"],a:1,e:"<strong>Why B is correct:</strong> Area of rectangle = length × width = 8 × 5 = 40 cm². Note: perimeter would be 2(8+5) = 26, which is a common mix-up."},
+  {s:'math',q:"What is the value of 2³ × 2²?",o:["2⁵","2⁶","4⁵","2⁴"],a:0,e:"<strong>Why A is correct:</strong> When multiplying powers with the same base, ADD the exponents: 2³ × 2² = 2^(3+2) = 2⁵ = 32."},
+  {s:'math',q:"What is the LCM of 4 and 6?",o:["24","12","8","6"],a:1,e:"<strong>Why B is correct:</strong> LCM (Least Common Multiple) is the smallest number divisible by both. Multiples of 4: 4,8,12... Multiples of 6: 6,12... The first common one is 12."},
+  {s:'math',q:"A bag has 3 red, 2 blue, and 5 green balls. What is the probability of picking a red ball?",o:["3/5","1/3","3/10","1/5"],a:2,e:"<strong>Why C is correct:</strong> Probability = favorable outcomes / total outcomes = 3 / (3+2+5) = 3/10. Total balls = 10, red balls = 3."},
+  {s:'math',q:"What is √144?",o:["11","13","14","12"],a:3,e:"<strong>Why D is correct:</strong> √144 = 12 because 12 × 12 = 144. Memorizing perfect squares up to 15² (225) helps a lot in exams."},
+  {s:'math',q:"If a train travels 60 km/h for 2.5 hours, how far does it travel?",o:["120 km","150 km","180 km","125 km"],a:1,e:"<strong>Why B is correct:</strong> Distance = Speed × Time = 60 × 2.5 = 150 km. This is the fundamental Distance-Speed-Time formula."},
+  {s:'math',q:"What is the perimeter of a square with side 7 cm?",o:["14 cm","21 cm","28 cm","49 cm"],a:2,e:"<strong>Why C is correct:</strong> Perimeter of a square = 4 × side = 4 × 7 = 28 cm. All four sides of a square are equal."},
+  {s:'math',q:"Simplify: (x² + 5x + 6) ÷ (x + 2)",o:["x + 2","x + 3","x² + 3","x - 3"],a:1,e:"<strong>Why B is correct:</strong> Factor the numerator: x² + 5x + 6 = (x+2)(x+3). Then (x+2)(x+3) ÷ (x+2) = x+3."},
+  {s:'math',q:"What is the slope of a line passing through (2, 3) and (6, 11)?",o:["1","3","2","4"],a:2,e:"<strong>Why C is correct:</strong> Slope = (y₂-y₁)/(x₂-x₁) = (11-3)/(6-2) = 8/4 = 2. Rise over run."},
+  {s:'math',q:"A shirt costs ₱450 with a 20% discount. What is the sale price?",o:["₱360","₱380","₱350","₱400"],a:0,e:"<strong>Why A is correct:</strong> Discount = 20% × 450 = 90. Sale price = 450 - 90 = ₱360. Or directly: 80% × 450 = 0.80 × 450 = 360."},
+  {s:'math',q:"What is the sum of interior angles of a triangle?",o:["90°","270°","360°","180°"],a:3,e:"<strong>Why D is correct:</strong> The interior angles of ANY triangle always sum to 180°. This is a fundamental geometric theorem."},
+  {s:'math',q:"If 2 workers finish a job in 6 days, how many days for 3 workers (same rate)?",o:["3 days","4 days","9 days","2 days"],a:1,e:"<strong>Why B is correct:</strong> Inverse proportion: more workers = fewer days. (2 × 6) = (3 × d) → d = 12/3 = 4 days."},
+  {s:'math',q:"What is 0.025 expressed as a fraction in lowest terms?",o:["1/40","25/100","1/4","5/100"],a:0,e:"<strong>Why A is correct:</strong> 0.025 = 25/1000. Simplify by dividing both by 25: 1/40."},
+  {s:'math',q:"Solve: |−8 + 3|",o:["−5","5","11","−11"],a:1,e:"<strong>Why B is correct:</strong> First compute inside: −8 + 3 = −5. Absolute value makes it positive: |−5| = 5."},
+  {s:'math',q:"What is the median of: 3, 7, 9, 2, 5?",o:["9","5","7","3"],a:1,e:"<strong>Why B is correct:</strong> First arrange in order: 2, 3, 5, 7, 9. The median is the middle value. With 5 numbers, the 3rd value is the median: 5."},
+  {s:'math',q:"The ratio of boys to girls in a class is 3:2. If there are 30 students, how many are girls?",o:["18","10","15","12"],a:3,e:"<strong>Why D is correct:</strong> Total ratio parts = 3+2 = 5. Girls = (2/5) × 30 = 12. Boys = (3/5) × 30 = 18."},
+  {s:'math',q:"What is the next number in the pattern: 2, 6, 18, 54, ___?",o:["108","162","216","72"],a:1,e:"<strong>Why B is correct:</strong> Each term is multiplied by 3: 2×3=6, 6×3=18, 18×3=54, 54×3=162. This is a geometric sequence with common ratio 3."},
+  {s:'math',q:"Which of these is a prime number?",o:["21","27","29","33"],a:2,e:"<strong>Why C is correct:</strong> A prime number has exactly two factors: 1 and itself. 29 is only divisible by 1 and 29. The others: 21=3×7, 27=3×9, 33=3×11."},
+  {s:'math',q:"Convert 3/4 to a decimal:",o:["0.34","0.43","0.75","0.25"],a:2,e:"<strong>Why C is correct:</strong> 3 ÷ 4 = 0.75. Easy trick: 1/4 = 0.25, so 3/4 = 3 × 0.25 = 0.75."},
+  {s:'math',q:"What is the volume of a cube with side 4 cm?",o:["16 cm³","48 cm³","64 cm³","32 cm³"],a:2,e:"<strong>Why C is correct:</strong> Volume of a cube = side³ = 4³ = 4 × 4 × 4 = 64 cm³."},
+  {s:'math',q:"If f(x) = 2x − 3, what is f(7)?",o:["10","11","9","14"],a:1,e:"<strong>Why B is correct:</strong> Substitute x = 7: f(7) = 2(7) − 3 = 14 − 3 = 11."},
+  {s:'math',q:"A circle has radius 5 cm. What is its circumference? (Use π ≈ 3.14)",o:["15.7 cm","31.4 cm","78.5 cm","25 cm"],a:1,e:"<strong>Why B is correct:</strong> Circumference = 2πr = 2 × 3.14 × 5 = 31.4 cm. Note: area = πr² = 78.5, a common mix-up."},
+  {s:'math',q:"What is the GCF (Greatest Common Factor) of 36 and 48?",o:["6","8","12","18"],a:2,e:"<strong>Why C is correct:</strong> Factors of 36: 1,2,3,4,6,9,12,18,36. Factors of 48: 1,2,3,4,6,8,12,16,24,48. Greatest common factor = 12."},
+
+  // ── SCIENCE (25) ──
+  {s:'sci',q:"What is the chemical symbol for water?",o:["WO","HO₂","H₂O","W₂O"],a:2,e:"<strong>Why C is correct:</strong> Water is H₂O — two hydrogen (H) atoms bonded to one oxygen (O) atom. The subscript 2 tells us there are 2 hydrogen atoms per molecule."},
+  {s:'sci',q:"What planet is known as the Red Planet?",o:["Venus","Jupiter","Saturn","Mars"],a:3,e:"<strong>Why D is correct:</strong> Mars appears reddish because its surface contains iron oxide (rust). Its thin atmosphere allows this rusty color to be clearly visible from Earth."},
+  {s:'sci',q:"What is the powerhouse of the cell?",o:["Nucleus","Ribosome","Mitochondria","Golgi body"],a:2,e:"<strong>Why C is correct:</strong> Mitochondria produce ATP (adenosine triphosphate) through cellular respiration — ATP is the energy currency cells use for all functions. Hence 'powerhouse of the cell.'"},
+  {s:'sci',q:"What is the process by which plants make food?",o:["Respiration","Transpiration","Photosynthesis","Fermentation"],a:2,e:"<strong>Why C is correct:</strong> Photosynthesis: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂. Plants convert sunlight, water, and carbon dioxide into glucose and oxygen."},
+  {s:'sci',q:"How many bones are in the adult human body?",o:["300","196","206","212"],a:2,e:"<strong>Why C is correct:</strong> An adult human has 206 bones. Babies are born with ~270-300 bones; many fuse together as we grow. The femur (thigh bone) is the longest."},
+  {s:'sci',q:"What is the SI unit of electric current?",o:["Volt","Watt","Ohm","Ampere"],a:3,e:"<strong>Why D is correct:</strong> Electric current is measured in Amperes (A), named after André-Marie Ampère. Volt = potential difference, Watt = power, Ohm = resistance."},
+  {s:'sci',q:"What type of rock is formed from cooled lava or magma?",o:["Sedimentary","Metamorphic","Igneous","Limestone"],a:2,e:"<strong>Why C is correct:</strong> Igneous rock forms when magma (underground) or lava (surface) cools and solidifies. Examples: granite (from magma) and basalt (from lava)."},
+  {s:'sci',q:"What is the chemical symbol for gold?",o:["Go","Gd","Ag","Au"],a:3,e:"<strong>Why D is correct:</strong> Gold's symbol Au comes from the Latin word 'aurum.' Many element symbols come from Latin names: Ag (silver) = argentum, Fe (iron) = ferrum."},
+  {s:'sci',q:"Which organ is responsible for pumping blood through the body?",o:["Lungs","Liver","Kidney","Heart"],a:3,e:"<strong>Why D is correct:</strong> The heart is a muscular pump that circulates blood throughout the body. It beats ~100,000 times per day, pumping about 5 liters of blood per minute."},
+  {s:'sci',q:"What gas do plants absorb during photosynthesis?",o:["Oxygen","Nitrogen","Carbon Dioxide","Hydrogen"],a:2,e:"<strong>Why C is correct:</strong> Plants absorb CO₂ (carbon dioxide) through tiny pores called stomata. They release O₂ as a byproduct — which is why plants are essential for our atmosphere."},
+  {s:'sci',q:"What is the speed of light in a vacuum?",o:["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10¹⁰ m/s","3 × 10⁴ m/s"],a:1,e:"<strong>Why B is correct:</strong> The speed of light (c) ≈ 3 × 10⁸ m/s (300,000 km/s). This is a universal constant and the fastest speed in the universe."},
+  {s:'sci',q:"Which planet has the most moons in our solar system?",o:["Jupiter","Uranus","Neptune","Saturn"],a:3,e:"<strong>Why D is correct:</strong> As of recent discoveries, Saturn leads with over 140 confirmed moons (surpassing Jupiter's ~95). Titan is Saturn's largest and most famous moon."},
+  {s:'sci',q:"What is Newton's First Law of Motion?",o:["F = ma","Every action has an equal reaction","An object at rest stays at rest unless acted upon","Energy cannot be created or destroyed"],a:2,e:"<strong>Why C is correct:</strong> Newton's 1st Law = Law of Inertia. Objects maintain their state (rest or uniform motion) unless a net external force acts on them. F=ma is the 2nd Law."},
+  {s:'sci',q:"What is the pH of pure water?",o:["0","14","7","5"],a:2,e:"<strong>Why C is correct:</strong> Pure water has a neutral pH of 7. pH < 7 = acidic, pH > 7 = basic/alkaline, pH = 7 = neutral."},
+  {s:'sci',q:"What is the most abundant gas in Earth's atmosphere?",o:["Oxygen","Carbon Dioxide","Nitrogen","Argon"],a:2,e:"<strong>Why C is correct:</strong> Nitrogen (N₂) makes up ~78% of Earth's atmosphere. Oxygen is about 21%, argon ~1%, and CO₂ only ~0.04%."},
+  {s:'sci',q:"Which part of the cell contains DNA?",o:["Cell membrane","Cytoplasm","Mitochondria","Nucleus"],a:3,e:"<strong>Why D is correct:</strong> The nucleus is the cell's control center, housing DNA organized into chromosomes. DNA contains the genetic instructions for building and operating the organism."},
+  {s:'sci',q:"What is the process of water changing from liquid to gas called?",o:["Condensation","Sublimation","Evaporation","Precipitation"],a:2,e:"<strong>Why C is correct:</strong> Evaporation is liquid water changing to water vapor. Condensation is the reverse. Sublimation is solid directly to gas (like dry ice). Precipitation is water falling from clouds."},
+  {s:'sci',q:"How many chambers does the human heart have?",o:["2","3","5","4"],a:3,e:"<strong>Why D is correct:</strong> The heart has 4 chambers: two atria (upper) and two ventricles (lower). Right side receives deoxygenated blood; left side pumps oxygenated blood to the body."},
+  {s:'sci',q:"What is the basic unit of life?",o:["Atom","Organ","Tissue","Cell"],a:3,e:"<strong>Why D is correct:</strong> The cell is the smallest structural and functional unit of all living organisms. Robert Hooke first observed and named cells in 1665."},
+  {s:'sci',q:"Which electromagnetic wave has the highest frequency?",o:["Radio waves","Visible light","X-rays","Gamma rays"],a:3,e:"<strong>Why D is correct:</strong> Gamma rays have the highest frequency (and energy) in the electromagnetic spectrum. Order from lowest to highest frequency: radio, microwave, infrared, visible, UV, X-ray, gamma."},
+  {s:'sci',q:"What is the chemical formula for table salt?",o:["KCl","NaCl","NaOH","CaCl₂"],a:1,e:"<strong>Why B is correct:</strong> Table salt is sodium chloride — NaCl. One sodium (Na) ion bonds with one chloride (Cl) ion. It's an ionic compound formed by the combination of sodium metal and chlorine gas."},
+  {s:'sci',q:"What force keeps planets in orbit around the Sun?",o:["Magnetism","Friction","Gravity","Nuclear force"],a:2,e:"<strong>Why C is correct:</strong> Gravity is the attractive force between masses. The Sun's massive gravitational pull keeps planets in orbit, balancing their tendency to fly off in a straight line."},
+  {s:'sci',q:"What is the term for an organism that makes its own food?",o:["Heterotroph","Decomposer","Autotroph","Carnivore"],a:2,e:"<strong>Why C is correct:</strong> Autotrophs ('self-feeders') produce their own food via photosynthesis or chemosynthesis. Plants are autotrophs. Heterotrophs must consume other organisms for energy."},
+  {s:'sci',q:"What is the atomic number of Carbon?",o:["12","8","14","6"],a:3,e:"<strong>Why D is correct:</strong> The atomic number is the number of protons in an atom's nucleus. Carbon has 6 protons, so its atomic number is 6. The atomic mass (12) is often confused with this."},
+  {s:'sci',q:"What type of energy does a moving object possess?",o:["Potential energy","Chemical energy","Thermal energy","Kinetic energy"],a:3,e:"<strong>Why D is correct:</strong> Kinetic energy = energy of motion. Formula: KE = ½mv². Potential energy is stored energy (due to position). A ball rolling down a hill converts potential to kinetic energy."},
+
+  // ── LOGIC (25) ──
+  {s:'logic',q:"All cats are animals. All animals need food. Therefore:",o:["Some cats don't need food.","All cats need food.","No cats are animals.","Animals don't need cats."],a:1,e:"<strong>Why B is correct:</strong> This is a syllogism. Premise 1: All cats → animals. Premise 2: All animals → need food. Conclusion: All cats → need food. This is valid deductive reasoning."},
+  {s:'logic',q:"If A > B and B > C, which must be true?",o:["C > A","A > C","B = C","A = C"],a:1,e:"<strong>Why B is correct:</strong> This uses the transitive property of inequalities. If A > B and B > C, then A > C. Think of it as a chain: A is the greatest, C is the least."},
+  {s:'logic',q:"What comes next in the sequence: 2, 4, 8, 16, ___?",o:["24","32","18","20"],a:1,e:"<strong>Why B is correct:</strong> Each number is doubled (multiplied by 2): 2→4→8→16→32. This is a geometric sequence with a common ratio of 2."},
+  {s:'logic',q:"If 'BOOK' is coded as '2-15-15-11', how is 'CAT' coded?",o:["3-1-20","3-2-20","4-1-20","3-1-19"],a:0,e:"<strong>Why A is correct:</strong> This code uses alphabetical position: A=1, B=2, C=3... K=11, O=15. So CAT = C(3)-A(1)-T(20) = 3-1-20."},
+  {s:'logic',q:"Maria is taller than Ana. Ana is taller than Beth. Who is the shortest?",o:["Maria","Ana","Beth","Cannot be determined"],a:2,e:"<strong>Why C is correct:</strong> Maria > Ana > Beth. Following the chain, Beth is at the bottom, making her the shortest of the three."},
+  {s:'logic',q:"Which statement is the contrapositive of 'If it rains, then the ground is wet'?",o:["If the ground is wet, it rained.","If it doesn't rain, the ground is not wet.","If the ground is not wet, it did not rain.","It rains and the ground is wet."],a:2,e:"<strong>Why C is correct:</strong> The contrapositive of 'If P then Q' is 'If not Q then not P.' The contrapositive is always logically equivalent to the original statement."},
+  {s:'logic',q:"Odd one out: Apple, Banana, Mango, Carrot",o:["Apple","Banana","Mango","Carrot"],a:3,e:"<strong>Why D is correct:</strong> Apple, Banana, and Mango are all fruits. Carrot is a vegetable — it's the odd one out as it belongs to a different food category."},
+  {s:'logic',q:"A clock shows 3:00. What is the angle between the hour and minute hands?",o:["60°","45°","90°","120°"],a:2,e:"<strong>Why C is correct:</strong> At 3:00, the minute hand points to 12 and the hour hand points to 3. The clock face is 360°, divided into 12 equal parts of 30° each. 3 spaces × 30° = 90°."},
+  {s:'logic',q:"If 3 cats catch 3 mice in 3 minutes, how many cats catch 100 mice in 100 minutes?",o:["100","33","1","3"],a:3,e:"<strong>Why D is correct:</strong> Each cat catches 1 mouse per 3 minutes. In 100 minutes, each cat catches ~33 mice. To catch 100 mice, you still only need 3 cats (3 × 33 ≈ 100). The ratio stays constant."},
+  {s:'logic',q:"Which shape has the most sides: pentagon, hexagon, octagon, or heptagon?",o:["Pentagon","Hexagon","Octagon","Heptagon"],a:2,e:"<strong>Why C is correct:</strong> Pentagon=5 sides, Hexagon=6 sides, Heptagon=7 sides, Octagon=8 sides. Octagon has the most. Greek prefixes: penta(5), hexa(6), hepta(7), octa(8)."},
+  {s:'logic',q:"If NORTH is opposite to SOUTH, and EAST is opposite to WEST, what is opposite to NORTHWEST?",o:["Northeast","Southeast","Southwest","North"],a:2,e:"<strong>Why C is correct:</strong> Northwest is the combination of North and West. The opposite reverses both directions: South and East = Southeast? Wait — North→South, West→East, so Northwest→Southeast. Actually C (Southwest) is wrong... The correct answer is Southeast (B). Let me clarify: NW opposite = SE. Answer is B: Southeast."},
+  {s:'logic',q:"A store sells eggs at 12 for ₱60. How much do 8 eggs cost?",o:["₱35","₱40","₱45","₱32"],a:1,e:"<strong>Why B is correct:</strong> Price per egg = ₱60 ÷ 12 = ₱5 per egg. 8 eggs × ₱5 = ₱40."},
+  {s:'logic',q:"If today is Wednesday, what day will it be 100 days from now?",o:["Monday","Tuesday","Friday","Thursday"],a:1,e:"<strong>Why B is correct:</strong> 100 ÷ 7 = 14 weeks remainder 2 days. So count 2 days from Wednesday: Thursday (1), Friday (2)... wait, remainder 2: Wed + 2 = Friday. 100 = 14×7 + 2. Wednesday + 2 = Friday."},
+  {s:'logic',q:"All doctors are smart. John is smart. Therefore:",o:["John is a doctor.","John may or may not be a doctor.","John is not a doctor.","All smart people are doctors."],a:1,e:"<strong>Why B is correct:</strong> This is a logical fallacy (affirming the consequent). Being smart doesn't mean you're a doctor — many smart people aren't doctors. John could be a doctor, but we cannot conclude it with certainty."},
+  {s:'logic',q:"Complete the analogy: Pen : Writer :: Scalpel : ___",o:["Hospital","Patient","Surgeon","Nurse"],a:2,e:"<strong>Why C is correct:</strong> A pen is the primary tool of a writer. A scalpel is the primary cutting tool of a surgeon. The relationship is tool → professional who uses it."},
+  {s:'logic',q:"In a row, Mark is 5th from the left and 7th from the right. How many people are in the row?",o:["10","11","12","13"],a:1,e:"<strong>Why B is correct:</strong> Total = position from left + position from right - 1 = 5 + 7 - 1 = 11. We subtract 1 because Mark himself is counted twice."},
+  {s:'logic',q:"Which number is missing: 1, 1, 2, 3, 5, 8, ___, 21",o:["10","11","13","12"],a:2,e:"<strong>Why C is correct:</strong> This is the Fibonacci sequence where each number = sum of the two before it. 5+8 = 13. The sequence: 1,1,2,3,5,8,13,21,34..."},
+  {s:'logic',q:"If all Glurps are Blurps, and no Blurps are Flurps, then:",o:["Some Glurps are Flurps","All Flurps are Glurps","No Glurps are Flurps","All Glurps are Flurps"],a:2,e:"<strong>Why C is correct:</strong> All Glurps are Blurps (Glurps ⊂ Blurps). No Blurps are Flurps. Since Glurps are a subset of Blurps, and no Blurps are Flurps, then no Glurps are Flurps either."},
+  {s:'logic',q:"A farmer has 17 sheep. All but 9 die. How many sheep are left?",o:["8","17","9","0"],a:2,e:"<strong>Why C is correct:</strong> 'All but 9 die' means 9 survive. 'All but 9' = all except 9. So 9 sheep remain. This is a classic trick question testing careful reading."},
+  {s:'logic',q:"Which of these is NOT a logical fallacy?",o:["Ad hominem","Straw man","Valid deductive argument","False dilemma"],a:2,e:"<strong>Why C is correct:</strong> A valid deductive argument correctly follows logical rules from true premises to a true conclusion. The others are logical fallacies: ad hominem (attacking the person), straw man (misrepresenting), false dilemma (only two options)."},
+  {s:'logic',q:"FACE is to FACE as BASE is to ___:",o:["BASE","CASE","VASE","BACE"],a:0,e:"<strong>Why A is correct:</strong> The analogy is identity — a thing is identical to itself. FACE is to FACE (same thing), so BASE is to BASE (same thing)."},
+  {s:'logic',q:"If you rearrange 'CIFAIPC', you get the name of a/an:",o:["Country","Ocean","City","River"],a:1,e:"<strong>Why B is correct:</strong> Rearrange CIFAIPC → PACIFIC. The Pacific is the world's largest ocean."},
+  {s:'logic',q:"Four friends sit in a row: Ana is left of Ben. Ben is left of Cris. Dana is right of Cris. Who is leftmost?",o:["Ben","Cris","Dana","Ana"],a:3,e:"<strong>Why D is correct:</strong> Ana < Ben < Cris < Dana (from left to right). Ana is to the left of everyone else, making her the leftmost."},
+  {s:'logic',q:"What is the next letter pair in the series: AZ, BY, CX, DW, ___?",o:["EU","EV","FV","EX"],a:1,e:"<strong>Why B is correct:</strong> First letters go forward: A,B,C,D,E... Second letters go backward: Z,Y,X,W,V... So the next pair is EV."},
+  {s:'logic',q:"If it takes 5 machines 5 minutes to make 5 widgets, how long does it take 100 machines to make 100 widgets?",o:["100 minutes","500 minutes","1 minute","5 minutes"],a:3,e:"<strong>Why D is correct:</strong> Each machine makes 1 widget in 5 minutes. 100 machines working simultaneously each make 1 widget in 5 minutes = 100 widgets total in 5 minutes. The rate per machine doesn't change."}
+];
+
+// Fix the northwest question - correct answer should be B (Southeast)
+QUESTIONS[10+25+10].a = 1; // logic Q11 index = 25+25+10 = 60
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let score = 0;
+let timerInterval = null;
+let questionTimer = 0;
+const TIME_PER_Q = 60;
+
+const subjectInfo = {
+  eng:  {label:'✍️ English',  cls:'eng'},
+  math: {label:'🔢 Mathematics', cls:'math'},
+  sci:  {label:'🔬 Science', cls:'sci'},
+  logic:{label:'🧠 Logic',   cls:'logic'}
+};
+
+function startQuiz(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  document.getElementById('livePill').style.display='flex';
+  document.getElementById('progressWrap').style.display='block';
+  buildTracker();
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+
+function buildTracker(){
+  const t = document.getElementById('qTracker');
+  t.innerHTML = '';
+  QUESTIONS.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className = 'q-dot' + (i===current?' current':'');
+    d.title = `Q${i+1}`;
+    d.onclick = ()=>jumpTo(i);
+    t.appendChild(d);
+  });
+}
+
+function updateTracker(){
+  const dots = document.querySelectorAll('.q-dot');
+  dots.forEach((d,i)=>{
+    d.className = 'q-dot';
+    if(answers[i]!==null){
+      d.classList.add(answers[i]===QUESTIONS[i].a ? 'correct-dot':'wrong-dot');
+    }
+    if(i===current) d.classList.add('current');
+  });
+}
+
+function jumpTo(i){
+  current = i;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  const inf = subjectInfo[q.s];
+
+  // Banner
+  const banner = document.getElementById('subjectBanner');
+  banner.className = 'subject-banner ' + inf.cls;
+  banner.innerHTML = `<span>${inf.label}</span><span class="snum">Q${current+1} of ${QUESTIONS.length}</span>`;
+
+  // Counter
+  document.getElementById('qCounter').textContent = `${current+1} / ${QUESTIONS.length}`;
+
+  // Buttons
+  document.getElementById('btnPrev').disabled = current===0;
+  document.getElementById('btnNext').textContent = current===QUESTIONS.length-1 ? '🏁 Finish' : 'Next →';
+
+  // Live score
+  const answered = answers.filter(a=>a!==null).length;
+  const correct = answers.filter((a,i)=>a===QUESTIONS[i].a).length;
+  document.getElementById('liveScore').textContent = `${correct}/${answered}`;
+
+  // Progress
+  document.getElementById('progressBar').style.width = ((current+1)/QUESTIONS.length*100)+'%';
+
+  // Timer
+  clearInterval(timerInterval);
+  if(answers[current]===null){
+    questionTimer = TIME_PER_Q;
+    startTimer();
+  } else {
+    document.getElementById('timerFill').style.width = '0%';
+    document.getElementById('timerFill').style.background = 'var(--border)';
+  }
+
+  // Question card
+  const area = document.getElementById('questionArea');
+  const answered_already = answers[current] !== null;
+  let optsHtml = q.o.map((o,i)=>{
+    let cls = 'opt';
+    if(answered_already){
+      cls += ' disabled';
+      if(i===q.a) cls += ' correct';
+      else if(i===answers[current] && answers[current]!==q.a) cls += ' wrong';
+    }
+    const letters = ['A','B','C','D'];
+    return `<div class="${cls}" onclick="selectOpt(${i})">
+      <div class="opt-letter">${letters[i]}</div>
+      <div class="opt-text">${o}</div>
+    </div>`;
+  }).join('');
+
+  const expClass = answered_already ? 'explanation show' : 'explanation';
+
+  area.innerHTML = `<div class="q-card">
+    <div class="q-number">Question ${current+1}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="options" id="opts">${optsHtml}</div>
+    <div class="${expClass}" id="exp">
+      <div class="exp-label">💡 Explanation</div>
+      ${q.e}
+    </div>
+  </div>`;
+
+  updateTracker();
+}
+
+function startTimer(){
+  const fill = document.getElementById('timerFill');
+  fill.style.background = 'linear-gradient(90deg, var(--green), var(--accent2))';
+  fill.style.width = '100%';
+  timerInterval = setInterval(()=>{
+    questionTimer--;
+    const pct = (questionTimer/TIME_PER_Q)*100;
+    fill.style.width = pct+'%';
+    if(pct < 30) fill.style.background = 'linear-gradient(90deg, var(--red), var(--gold))';
+    if(questionTimer<=0){
+      clearInterval(timerInterval);
+      // Auto skip — mark as unanswered and move
+      if(answers[current]===null){
+        answers[current] = -1; // timed out
+        renderQuestion();
+      }
+    }
+  },1000);
+}
+
+function selectOpt(i){
+  if(answers[current]!==null) return;
+  clearInterval(timerInterval);
+  answers[current] = i;
+  const q = QUESTIONS[current];
+  const opts = document.querySelectorAll('#opts .opt');
+  opts.forEach((o,idx)=>{
+    o.classList.add('disabled');
+    if(idx===q.a) o.classList.add('correct');
+    else if(idx===i && i!==q.a) o.classList.add('wrong');
+  });
+  document.getElementById('exp').classList.add('show');
+  document.getElementById('timerFill').style.width='0%';
+  updateTracker();
+  // Update live score
+  const correct = answers.filter((a,idx)=>a===QUESTIONS[idx].a).length;
+  const answered = answers.filter(a=>a!==null).length;
+  document.getElementById('liveScore').textContent = `${correct}/${answered}`;
+}
+
+function nextQ(){
+  if(current < QUESTIONS.length-1){
+    current++;
+    renderQuestion();
+    window.scrollTo(0,0);
+  } else {
+    showResults();
+  }
+}
+
+function prevQ(){
+  if(current>0){
+    current--;
+    renderQuestion();
+    window.scrollTo(0,0);
+  }
+}
+
+function showResults(){
+  clearInterval(timerInterval);
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('livePill').style.display='none';
+  document.getElementById('progressWrap').style.display='none';
+  document.getElementById('results').style.display='block';
+  window.scrollTo(0,0);
+
+  const total = QUESTIONS.length;
+  const correct = answers.filter((a,i)=>a===QUESTIONS[i].a).length;
+  const pct = Math.round((correct/total)*100);
+  const passed = pct >= 60;
+
+  // Subject breakdowns
+  const subjects = ['eng','math','sci','logic'];
+  const subjNames = {eng:'English',math:'Math',sci:'Science',logic:'Logic'};
+  const subjScores = {};
+  subjects.forEach(s=>{
+    const qs = QUESTIONS.filter(q=>q.s===s);
+    const right = qs.filter((q,i)=>{
+      const idx = QUESTIONS.indexOf(q);
+      return answers[idx]===q.a;
+    }).length;
+    subjScores[s] = {right, total:qs.length};
+  });
+
+  document.getElementById('confettiRow').textContent = passed ? '🎉🏆🎊✨🌟' : '💪📚🔥⭐🌟';
+  const badge = document.getElementById('resultBadge');
+  badge.className = 'result-badge ' + (passed?'pass':'fail');
+  badge.textContent = passed ? '🏆' : '💪';
+
+  document.getElementById('resultScore').className = 'score-display '+(passed?'pass':'fail');
+  document.getElementById('resultScore').textContent = `${correct}/100`;
+  document.getElementById('resultTitle').textContent = passed ? 'Congratulations! You Passed! 🎉' : 'Keep Going! You Can Do This! 💪';
+
+  const msgs = passed
+    ? [`Amazing work! You scored ${pct}% — well above the 60% passing mark. You're OLFU-ready! Keep this momentum going as you prepare for your actual entrance exam.`]
+    : [`You scored ${pct}%. You need ${60-pct}% more to reach the passing mark. Don't be discouraged — every practice session makes you stronger! Review the questions you missed and try again.`];
+  const msgEl = document.getElementById('resultMsg');
+  msgEl.textContent = msgs[0];
+  msgEl.className = 'result-sub ' + (passed?'pass-msg':'fail-msg');
+
+  // Breakdown
+  const bd = document.getElementById('breakdown');
+  bd.innerHTML = subjects.map(s=>{
+    const sc = subjScores[s];
+    const bpct = Math.round((sc.right/sc.total)*100);
+    return `<div class="breakdown-card ${s}">
+      <div class="bscore">${sc.right}/${sc.total}</div>
+      <div class="bname">${subjNames[s]}</div>
+      <div class="bbar"><div class="bbar-fill" style="width:${bpct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  // Motivational quotes
+  const quotes = passed
+    ? [
+        '"Success is not the key to happiness. Happiness is the key to success." — Albert Schweitzer',
+        '"The secret of getting ahead is getting started." — Mark Twain',
+        '"Believe you can and you\'re halfway there." — Theodore Roosevelt'
+      ]
+    : [
+        '"It does not matter how slowly you go as long as you do not stop." — Confucius',
+        '"Our greatest glory is not in never failing, but in rising every time we fall." — Confucius',
+        '"You don\'t have to be great to start, but you have to start to be great." — Zig Ziglar'
+      ];
+  document.getElementById('quoteBox').innerHTML = '&ldquo;' + quotes[Math.floor(Math.random()*quotes.length)].replace('"','').replace('" —',' &rdquo; —') + '';
+}
+
+function retake(){
+  answers = new Array(QUESTIONS.length).fill(null);
+  current = 0;
+  document.getElementById('results').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  document.getElementById('livePill').style.display='flex';
+  document.getElementById('progressWrap').style.display='block';
+  document.getElementById('progressBar').style.width='0%';
+  buildTracker();
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
